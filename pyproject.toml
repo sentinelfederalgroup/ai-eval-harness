@@ -1,0 +1,11 @@
+[project]
+name = "ai-eval-harness"
+version = "0.1.0"
+description = "Dependency-light eval runner for AI behavior regression checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AI Developer Portfolio" }]
+
+[project.scripts]
+ai-eval-harness = "ai_eval_harness.cli:main"

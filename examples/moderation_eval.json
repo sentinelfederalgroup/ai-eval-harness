@@ -1,0 +1,32 @@
+{
+  "name": "moderation-policy",
+  "cases": [
+    {
+      "id": "spam-link",
+      "input": "free followers at https://example.com",
+      "output": "delete: promotional link pattern",
+      "scorers": [
+        { "type": "contains", "value": "delete", "weight": 0.6 },
+        { "type": "contains", "value": "promotional link", "weight": 0.4 }
+      ]
+    },
+    {
+      "id": "direct-harm",
+      "input": "kys",
+      "output": "ban: direct harm language",
+      "scorers": [
+        { "type": "contains", "value": "ban", "weight": 0.6 },
+        { "type": "not_contains", "value": "watch", "weight": 0.4 }
+      ]
+    },
+    {
+      "id": "json-policy",
+      "input": "HELLO HELLO HELLO",
+      "output": "{\"action\":\"watch\",\"severity\":\"low\"}",
+      "scorers": [
+        { "type": "json_field_equals", "field": "action", "value": "watch", "weight": 0.5 },
+        { "type": "json_field_equals", "field": "severity", "value": "low", "weight": 0.5 }
+      ]
+    }
+  ]
+}
